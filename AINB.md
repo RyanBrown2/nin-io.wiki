@@ -15,9 +15,10 @@ Each ainb file has a "string table", seemingly similar to the string table in by
 The address of this is pointed to in the file header.
 | Offset | Size | Description |
 | --- | ---- | ----------- |
-| 0x00 | 4 | Unsure |
+| 0x00 | 4 | Seems to be pointing to the end of some data |
 | 0x04 | 4 | The address of the string table |
 | 0x08 | 4 | Unsure, seems to always be the address minus 4 |
+| 0x0c | 4 | Seems to be the beginning of some sort of table |
 
 I've noticed that this "header" seems to always seems to start at the address `20`, not sure when it stops.
 
