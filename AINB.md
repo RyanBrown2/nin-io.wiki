@@ -17,3 +17,6 @@ The address of this is pointed to in the file header.
 | 0x04 | The address of the string table |
 
 I've noticed that this "header" seems to always seems to start at the address `20`, and I think is stops just before `40'. There is a bit of repeated data throughout this header.
+
+## String Table
+This seems kinda similar to the string table in byml file.
