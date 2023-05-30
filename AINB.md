@@ -4,7 +4,9 @@ This section is about .ainb files
 | Offset | Description |
 | --- | ----------- |
 | 0x00 | Seemingly just the letters "AIB" |
-| 0x02 | Might have something to do with string table at the end of file. Going to reference this as `String Table Header` |
+| 0x03 | Might have something to do with string table at the end of file. Going to reference this as `String Table Header` |
+| 0x04 | Unsure |
+| 0x05 | Unsure |
 
 # String Table
 Each ainb file has a "string table", seemingly similar to the string table in byml files.
