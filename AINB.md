@@ -19,7 +19,7 @@ The address of this is pointed to in the file header.
 | 0x04 | 4 | The address of the string table |
 | 0x08 | 4 | Unsure, seems to always be the address minus 4 |
 
-I've noticed that this "header" seems to always seems to start at the address `20`, and I think is stops just before `40'. There is a bit of repeated data throughout this header.
+I've noticed that this "header" seems to always seems to start at the address `20`, not sure when it stops.
 
 ## String Table
 This seems kinda similar to the string table in byml file.
