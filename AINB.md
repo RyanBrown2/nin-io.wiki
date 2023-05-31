@@ -24,3 +24,8 @@ I've noticed that this "header" seems to always seems to start at the address `2
 
 ## String Table
 This seems kinda similar to the string table in byml file.
+
+
+***
+# 8 bit value table
+![image](https://github.com/RyanBrown2/File-Parser/assets/49622956/d3be5890-cdb7-47e5-83ea-e0527ea9bd4c)
