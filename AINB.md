@@ -6,8 +6,8 @@ This section is about .ainb files and the way they are formatted when it comes t
 | 0x00 | 3 | Seemingly just the letters "AIB". It is worth noting that .asb files seem to have a similar structure, however they have "ASB" in this section instead. |
 | 0x03 | 1 | Points to the beginning of the `Header Address Table` |
 | 0x04 | 2 | Unsure, seemingly always has the value 0x407 |
-| 0x0c | 4 | The amount of "Type A Data Blocks". This is covered in the data block section. |
-| 0x10 | 4 | The amount of "Type B Data Blocks". This is covered in the data block section. |
+| 0x0c | 4 | The amount of "Type A Data Blocks". This is covered in the [data block section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#data-blocks). |
+| 0x10 | 4 | The amount of "Type B Data Blocks". This is covered in the [data block section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#data-blocks). |
 | 0x14 | 4 | Unsure, has some correlation to the amount of data in the file. (i.e., as this value increases, the file size seems to increase, too) |
 
 ## Header Address Table
