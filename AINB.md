@@ -43,5 +43,9 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 
 Going back to the header address table, the first address in the table points to right after all the data blocks.
 
+# Footer
+At the end of every ainb file, just before the string list, there is a footer that contains data. The footer is made up of several sections. In the header of the file, there are references to the beginning of each section.
+
+
 # String List
 Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there seems to only be the list of null terminated strings.
