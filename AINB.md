@@ -46,6 +46,22 @@ Going back to the header address table, the first address in the table points to
 # Footer
 At the end of every ainb file, just before the string list, there is a footer that contains data. The footer is made up of several sections. In the header of the file, there are references to the beginning of each section.
 
+I'm still in the process of determining the structure of the data in each section. Once I figure out how everything in the footer is structured, I'll begin figuring out what the data represents.
+
+## Section One
+This section starts with six addresses followed by more data. These six addresses point to different locations within the section.
+
+## Section Two
+This section starts with 12 addresses followed by more data.
+
+## Section Three
+_Todo_
+
+## Section Four
+_Todo_
+
+## Section Five
+_Todo_
 
 # String List
 Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there seems to only be the list of null terminated strings.
