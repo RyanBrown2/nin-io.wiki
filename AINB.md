@@ -55,7 +55,7 @@ This section starts with six addresses followed by more data. These six addresse
 This section starts with 12 addresses followed by more data.
 
 ## Section Three
-_Todo_
+Seems like a bunch of 4 byte values.
 
 ## Section Four
 _Todo_
