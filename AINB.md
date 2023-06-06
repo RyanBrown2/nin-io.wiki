@@ -69,8 +69,11 @@ I'm still in the process of determining the structure of the data in each sectio
 ## Table Section
 This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to different locations within the data.
 
-## Section Two
+## Structure Section
 This section seems to represent some sort of structure. The section starts with 12 addresses, followed by data. Similar to the table section, these addresses point to places in the data. However, this section seems to represent some sort of data structure. The section repeats the data `ff ff 00 00`. In addition, it these sequences are almost always paired together. Right before `ff ff 00 00`, there is a four byte number. Usually there are two instances of each number, but there are some exceptions that I'm still figuring out.
+
+## Section 3
+_TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
 
 # String List
 Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there seems to only be the list of null terminated strings.
