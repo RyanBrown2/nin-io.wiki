@@ -27,6 +27,14 @@ There are a lot of repeated values here.
 | 0x28 | 4 | This is the address that points 4 bytes before the string list. |
 
 Next are addresses that relate to the Data Foot. There is a lot of repetition.
+* Beginning of Data Foot
+  * This address points to the start of the Data Foot section.
+  * This address is stored at the following locations: `0x2c, 0x3c, 0x40`
+  * Also the beginning of the Data Foot - Table Section
+
+* Beginning of Data Foot - Structure Section
+  * The Data Foot has a subsection that appears to represent some sort of structure.
+  * This address is stored at the following locations: `0x34`
 
 
 # Data Head
