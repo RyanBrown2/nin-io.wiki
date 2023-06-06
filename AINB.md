@@ -1,30 +1,38 @@
 This section is about .ainb files and the way they are formatted when it comes to hex data.
+Overall, ainb files are split up into five sections:
+1. File Header
+2. Data Head
+3. Data Body
+4. Data Foot
+5. String List
 
 # File Header
+The file header has two main parts. The first part contains some basic information relating to the amount of data in the file. The second part contains addresses that point to various parts of the file. All offsets show here are relative to the start of the file header, not to the start of each part.
+## Part One
 | Offset | Size | Description |
 | --- | --- | ----------- |
 | 0x00 | 3 | Seemingly just the letters "AIB". It is worth noting that .asb files seem to have a similar structure, however they have "ASB" in this section instead. |
-| 0x03 | 1 | Points to the beginning of the `Header Address Table` |
+| 0x03 | 1 | Address pointing to the beginning of part two, it seems to always be 0x20. |
 | 0x04 | 2 | Unsure, seemingly always has the value 0x407 |
 | 0x0c | 4 | The amount of "Type A Data Blocks". This is covered in the [data block section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#data-blocks). |
 | 0x10 | 4 | The amount of "Type B Data Blocks". This is covered in the [data block section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#data-blocks). |
 | 0x14 | 4 | Unsure, has some correlation to the amount of data in the file. (i.e., as this value increases, the file size seems to increase, too) |
 
-## Header Address Table
-This section seems to always start at the address 0x20. It has addresses that point to various positions in the file. There seems to be many repeated addresses. Still haven't worked everything for this part of the file.
-Note: there is another address table near the end of the file, so I am calling this the "header address table". Once I fully figure this out I might rename it.
+## Part Two
+There are a lot of repeated values here. 
 | Offset | Size | Description |
 | --- | --- | ----------- |
-| 0x00 | 4 | This is the address that comes right after the last data block. |
-| 0x04 | 4 | This is the address that points to the beginning of the `String List`|
-| 0x04 | 4 | This is the address that points 4 bytes before the string list. Still not sure of what the purpose of this is, will discuss in the `String List` section.|
+| 0x20 | 4 | This is the address that comes right after the last data block. |
+| 0x24 | 4 | This is the address that points to the beginning of the String List. |
+| 0x28 | 4 | This is the address that points 4 bytes before the string list. |
 
-The last 4 bytes in this table are at the address 0x70.
+Next are addresses that relate to the Data Foot. There is a lot of repetition.
+
+
+# Data Head
+This is the beginning of the file's data. This section is made of data blocks.
 
 ## Data Blocks
-Right after the `header address table` is the section containing data blocks.
-
-#### What are data blocks?
 When examining the hex data of ainb files, I noticed a reoccurring pattern where there was multiple pieces of 16 byte data near the top of the file. I noticed that the spacing between these pieces of data actually had a pattern, and that the surrounding data was actually relevant. 
 
 To begin, there seem to be two different "types" of data blocks. I'll be referring to these as type A and B. Type A blocks always come before the type b blocks. The number of type A blocks is explicitly stated in the file header. Type A blocks are 24 bytes long.
@@ -43,7 +51,9 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 
 Going back to the header address table, the first address in the table points to right after all the data blocks.
 
-# Footer
+# Data Body
+
+# Data Foot
 At the end of every ainb file, just before the string list, there is a footer that contains data. The footer is made up of several sections. In the header of the file, there are references to the beginning of each section.
 
 I'm still in the process of determining the structure of the data in each section. Once I figure out how everything in the footer is structured, I'll begin figuring out what the data represents.
