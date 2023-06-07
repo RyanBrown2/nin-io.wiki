@@ -46,7 +46,7 @@ When examining the hex data of ainb files, I noticed a reoccurring pattern where
 To begin, there seem to be two different "types" of data blocks. I'll be referring to these as type A and B. Type A blocks always come before the type b blocks. The number of type A blocks is explicitly stated in the file header. Type A blocks are 24 bytes long.
 | Offset | Size | Description |
 | --- | --- | --------- |
-| 0x00 | 4 | Unknown 1, still unsure was this data represents. |
+| 0x00 | 4 | This is the position of the end of the associated string in the String List. |
 | 0x04 | 16 | The 16 byte data chunk. |
 | 0x14 | 4 | Unknown 2, still unsure what this data represents. |
 
@@ -54,6 +54,7 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 | Offset | Size | Description |
 | --- | --- | --------- |
 | 0x02 | 2 | This is the index of the block. As multiple blocks are stacked together, the value will increase by one. |
+| 0x08 | 4 | This is the position of the end of the associated string in the String List. |
 | 0x14 | 4 | This is an address, not sure where it points yet. |
 | 0x2c | 16 | The 16 byte data chunk. |
 
@@ -76,4 +77,6 @@ This section seems to represent some sort of structure. The section starts with 
 _TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
 
 # String List
-Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there seems to only be the list of null terminated strings.
+Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there is only the list of null terminated strings. When a string is referenced, the position of the last character relative to the beginning of the String List is given.
+Example:
+Say we have the string list: `word1 word2 word3 word4`. To reference `word3`, you would use the value `18`.
