@@ -1,10 +1,10 @@
 This section is about .ainb files and the way they are formatted when it comes to hex data.
 Overall, ainb files are split up into five sections:
-1. File Header
-2. Data Head
-3. Data Body
-4. Data Foot
-5. String List
+1. [File Header](https://github.com/RyanBrown2/nin-io/wiki/AINB#file-header)
+2. [Data Head](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-head)
+3. [Data Body](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-body)
+4. [Data Foot](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-foot)
+5. [String List](https://github.com/RyanBrown2/nin-io/wiki/AINB#string-list)
 
 # File Header
 The file header has two main parts. The first part contains some basic information relating to the amount of data in the file. The second part contains addresses that point to various parts of the file. All offsets show here are relative to the start of the file header, not to the start of each part.
