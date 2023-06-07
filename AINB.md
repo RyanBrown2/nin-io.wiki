@@ -46,7 +46,7 @@ When examining the hex data of ainb files, I noticed a reoccurring pattern where
 To begin, there seem to be two different "types" of data blocks. I'll be referring to these as type A and B. Type A blocks always come before the type b blocks. The number of type A blocks is explicitly stated in the file header. Type A blocks are 24 bytes long.
 | Offset | Size | Description |
 | --- | --- | --------- |
-| 0x00 | 4 | This is the position of the end of the associated string in the String List. |
+| 0x00 | 4 | String List reference. |
 | 0x04 | 16 | The 16 byte data chunk. |
 | 0x14 | 4 | Unknown 2, still unsure what this data represents. |
 
@@ -54,7 +54,7 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 | Offset | Size | Description |
 | --- | --- | --------- |
 | 0x02 | 2 | This is the index of the block. As multiple blocks are stacked together, the value will increase by one. |
-| 0x08 | 4 | This is the position of the end of the associated string in the String List. |
+| 0x08 | 4 | String List reference. |
 | 0x14 | 4 | This is an address, not sure where it points yet. |
 | 0x2c | 16 | The 16 byte data chunk. |
 
