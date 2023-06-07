@@ -61,6 +61,7 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 Going back to the header address table, the first address in the table points to right after all the data blocks.
 
 # Data Body
+This section contains entries that are referenced by the blocks in the Data Head. The base size of these entries is 0xa4, but the entry can contain an array at the end which will make it larger.
 
 # Data Foot
 At the end of every ainb file, just before the string list, there is a footer that contains data. The footer is made up of several sections. In the header of the file, there are references to the beginning of each section.
