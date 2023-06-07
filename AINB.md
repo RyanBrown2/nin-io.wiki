@@ -41,9 +41,9 @@ Next are addresses that relate to the Data Foot. There is a lot of repetition.
 This is the beginning of the file's data. This section is made of data blocks.
 
 ## Data Blocks
-When examining the hex data of ainb files, I noticed a reoccurring pattern where there was multiple pieces of 16 byte data near the top of the file. I noticed that the spacing between these pieces of data actually had a pattern, and that the surrounding data was actually relevant. 
+When examining the hex data of ainb files, I noticed a reoccurring pattern where there was multiple pieces of 16 byte data near the top of the file. I noticed that the spacing between these pieces of data actually had a pattern, and that the surrounding data was relevant. 
 
-To begin, there seem to be two different "types" of data blocks. I'll be referring to these as type A and B. Type A blocks always come before the type b blocks. The number of type A blocks is explicitly stated in the file header. Type A blocks are 24 bytes long.
+To begin, there seem to be two different "types" of data blocks. I'll be referring to these as type A and B. Type A blocks always come before the type B blocks. The number of type A and B blocks are explicitly stated in the file header. Type A blocks are 24 bytes long.
 | Offset | Size | Description |
 | --- | --- | --------- |
 | 0x00 | 4 | String List reference. |
