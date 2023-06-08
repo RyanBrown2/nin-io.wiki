@@ -83,6 +83,4 @@ The different sections contain entries. Each entry starts with an offset into th
 _TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
 
 # String List
-Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there is only the list of null terminated strings. When a string is referenced, the position of the last character relative to the beginning of the String List is given.
-Example:
-Say we have the string list: `word1 word2 word3 word4`. To reference `word3`, you would use the value `18`.
+Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there is only the list of null terminated strings. When a string is referenced, use the offset from the beginning of the list to the first character of the string.
