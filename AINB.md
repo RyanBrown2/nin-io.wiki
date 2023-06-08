@@ -75,7 +75,9 @@ I'm still in the process of determining the structure of the data in each sectio
 This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to different locations within the data.
 
 ## Structure Section
-This section seems to represent some sort of structure. The section starts with 12 addresses, followed by data. Similar to the table section, these addresses point to places in the data. However, this section seems to represent some sort of data structure. The section repeats the data `ff ff 00 00`. In addition, it these sequences are almost always paired together. Right before `ff ff 00 00`, there is a four byte number. Usually there are two instances of each number, but there are some exceptions that I'm still figuring out.
+This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each section. However, it is common for ainb files to have less than 12 subsections.
+
+The different sections contain entries. Each entry starts with an offset into the string table.
 
 ## Section 3
 _TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
