@@ -3,7 +3,7 @@ Overall, ainb files are split up into five sections:
 1. [File Header](https://github.com/RyanBrown2/nin-io/wiki/AINB#file-header)
 2. [Data Head](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-head)
 3. [Data Body](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-body)
-4. [Parameter Section](https://github.com/RyanBrown2/nin-io/wiki/AINB#data-foot)
+4. [Parameter Section](https://github.com/RyanBrown2/nin-io/wiki/AINB#parameter-section)
 5. [String List](https://github.com/RyanBrown2/nin-io/wiki/AINB#string-list)
 
 # File Header
@@ -67,15 +67,13 @@ If the unknown at `0x00` is not zero, the block will not have the 4 byte data ch
 This section contains entries that are referenced by the blocks in the Data Head. The base size of these entries is 0xa4, but the entry can contain an array at the end which will make it larger.
 
 # Parameter Section
-At the end of every ainb file, just before the string list, there is a footer that contains data. The footer is made up of several sections. In the header of the file, there are references to the beginning of each section.
-
-I'm still in the process of determining the structure of the data in each section. Once I figure out how everything in the footer is structured, I'll begin figuring out what the data represents.
+This section contains parameters for the elements. Seems like there are a couple different subsections. In the header of the file, there are references to the beginning of each subsection.
 
 ## Table Section
 This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to different locations within the data.
 
 ## Structure Section
-This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each section. However, it is common for ainb files to have less than 12 subsections.
+This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each subsection. However, it is common for ainb files to have less than 12 subsections.
 
 The different sections contain entries. Each entry starts with an offset into the string table.
 
