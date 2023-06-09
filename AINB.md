@@ -61,7 +61,7 @@ Moving on to type B blocks, if these will come right after all the type A blocks
 | 0x14 | 4 | This is an address, not sure where it points yet. |
 | 0x2c | 16 | The 16 byte data chunk. |
 
-If the unknown at `0x00` is not zero, the block will not have the 4 byte data chunk. From what I've noticed, this usually happens when the block is related to an event (i.e., there is event in the string name).
+If the unknown at `0x00` is not zero, the block will not have the 4 byte data chunk.
 
 # Data Body
 This section contains entries that are referenced by the blocks in the Data Head. The base size of these entries is 0xa4, but the entry can contain an array at the end which will make it larger.
