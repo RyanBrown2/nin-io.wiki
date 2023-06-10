@@ -14,8 +14,8 @@ The file header has two main parts. The first part contains some basic informati
 | 0x00 | 3 | Seemingly just the letters "AIB". It is worth noting that .asb files seem to have a similar structure, however they have "ASB" in this section instead. |
 | 0x03 | 1 | Address pointing to the beginning of part two, it seems to always be 0x20. |
 | 0x04 | 2 | Unsure, seemingly always has the value 0x407 |
-| 0x0c | 4 | The amount of "Type A command arrays". This is covered in the [commands section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#commands). |
-| 0x10 | 4 | The amount of "Type B command arrays". This is covered in the [commands section](https://github.com/RyanBrown2/File-Parser/wiki/AINB#commands). |
+| 0x0c | 4 | The amount of entry point commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#entry-point-commands). |
+| 0x10 | 4 | The amount of execution commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#execution-commands). |
 | 0x14 | 4 | Unsure, has some correlation to the amount of data in the file. (i.e., as this value increases, the file size seems to increase, too) |
 
 ## Part Two
