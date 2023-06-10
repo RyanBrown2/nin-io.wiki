@@ -38,33 +38,29 @@ Next are addresses that relate to the Parameter Section. There is a lot of repet
 
 
 # Commands
-This is the beginning of the file's data.
+After the header, the file contains two lists of commands. The first list contains entry point commands, and the second list contains execution commands.
+Entry point commands are the beginning of command chains. They called outside of the file. Execution commands make up the body of command chains. The entry point commands will call them, as well as other execution commands.
 
-## Command Byte Array
-_Note_: These arrays seem to represent commands.
-
-To begin, there seem to be two different "types" of byte arrays. I'll be referring to these as type A and B. Type A arrays always come before the type B arrays. The number of type A and B arrays are explicitly stated in the file header. Type A arrays are 24 bytes long.
+## Entry Point Commands
 | Offset | Size | Description |
 | --- | --- | --------- |
 | 0x00 | 4 | String List reference. |
-| 0x04 | 16 | The 16 byte data chunk. |
-| 0x14 | 4 | Unknown 2, still unsure what this data represents. |
+| 0x04 | 16 | Globally Unique Identifier (GUID) |
+| 0x14 | 4 | Index of the execution command to call. |
 
-Moving on to type B arrays, if these will come right after all the type A arrays. They are 60 bytes long.
+## Execution Commands
 | Offset | Size | Description |
 | --- | --- | --------- |
-| 0x00 | 2 | Unsure, seems like this might potentially be a "array" type. |
-| 0x02 | 2 | This is the index of the array. As multiple arrays are stacked together, the value will increase by one. |
-| 0x06 | 2 | Unknown, usually zero but not always. |
+| 0x00 | 2 | Unsure, seems like this might indicate the type of the command body. |
+| 0x02 | 2 | This is the index of the command. |
+| 0x06 | 2 | Unsure, seems like this might be related to what the command returns. |
 | 0x08 | 4 | String List reference. |
-| 0x0c | 4 | 4 byte data chunk. |
-| 0x14 | 4 | This is an address, not sure where it points yet. |
-| 0x2c | 16 | The 16 byte data chunk. |
-
-If the unknown at `0x00` is not zero, the array will not have the 4 byte data chunk.
+| 0x0c | 4 | Unsure, might by a UID for the command. (Commands that have the same name usually have the same value here) |
+| 0x14 | 4 | Address that points to the command body. |
+| 0x2c | 16 | Globally Unique Identifier (GUID) |
 
 # Command Body
-This section contains entries that are referenced by the arrays in the Data Head. The base size of these entries is 0xa4, but the entry can contain an array at the end which will make it larger. More analysis needs to be done, but when an entry has a table, the entries usually line up with the commands inputs.
+This section contains the body of each execution command. The base size of a command body is 0xa4, but the body can contain an array at the end which will make it larger. When a command calls other commands, the body will have a table at the end that references the name and index of each command. There are other values in the command body that come before the array, but more analysis needs to be done to figure out what they mean.
 
 # Parameters
 This section contains parameters for the elements. Seems like there are a couple different subsections. In the header of the file, there are references to the beginning of each subsection.
