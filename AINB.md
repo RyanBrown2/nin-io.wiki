@@ -66,7 +66,9 @@ The base command body is 0xa4 bytes long, and references parameters. In addition
 This section contains parameters for the elements. Seems like there are a couple different subsections. In the header of the file, there are references to the beginning of each subsection.
 
 ## Table Section
-This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to different locations within the data.
+This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to the beginning of a table. Not every ainb file will use all six tables. When this happens, addresses will be repeated.
+
+Entries in the table are 12 bytes long. The first four bytes are the string tag. The next four bytes seem to always be null. The last four bytes are usually zero, but occasionally they will hold a value.
 
 ## Structure Section
 This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each subsection. However, it is common for ainb files to have less than 12 subsections.
