@@ -68,7 +68,11 @@ This section contains parameters for the elements. Seems like there are a couple
 ## Table Section
 This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to the beginning of a table. Not every ainb file will use all six tables. When this happens, addresses will be repeated.
 
-Entries in the table are 12 bytes long. The first four bytes are the string tag. The next four bytes seem to always be null. The last four bytes are usually zero, but occasionally they will hold a value.
+| Offset | Size | Description |
+| --- | --- | ----------- |
+| 0x00 | 4 | String offset for the name |
+| 0x04 | 4 | Null |
+| 0x0c | 4 | Value |
 
 ## Structure Section
 This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each subsection. However, it is common for ainb files to have less than 12 subsections.
