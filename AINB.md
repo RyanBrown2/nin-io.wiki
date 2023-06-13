@@ -60,7 +60,7 @@ Entry point commands are the beginning of command chains. They called outside of
 | 0x2c | 16 | Globally Unique Identifier (GUID) |
 
 # Command Body
-The base command body is 0xa4 bytes long, and references parameters. In addition, command bodies can have a table at the end for calling other execution commands.
+The base command body is 0xa4 bytes long, and references parameters. In addition, command bodies can have a table at the end for calling other execution commands. The parameters section discusses a table subsection and a structure subsection. The table subsection can have up to six tables. At the start of the command body, there are six key-value pairs. The first pair corresponds to the first table, the second corresponds to the second table, and so on. After these six key-value pairs, there are 12 more that represent the same thing but for the structure subsection.
 
 # Parameters
 This section contains parameters for the elements. Seems like there are a couple different subsections. In the header of the file, there are references to the beginning of each subsection.
