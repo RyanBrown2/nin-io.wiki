@@ -52,7 +52,7 @@ Entry point commands are the beginning of command chains. They called outside of
 | Offset | Size | Description |
 | --- | --- | --------- |
 | 0x00 | 2 | Unsure, seems like this might indicate the type of the command body. |
-| 0x02 | 2 | This is the index of the command. |
+| 0x02 | 4 | This is the index of the command. |
 | 0x06 | 2 | Unsure, seems like this might be related to what the command returns. |
 | 0x08 | 4 | String List reference. |
 | 0x0c | 4 | Unsure, might by a UID for the command. (Commands that have the same name usually have the same value here) |
