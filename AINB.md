@@ -7,35 +7,34 @@ Overall, ainb files are split up into five sections:
 5. [String List](https://github.com/RyanBrown2/nin-io/wiki/AINB#string-list)
 
 # File Header
-The file header has two main parts. The first part contains some basic information relating to the amount of data in the file. The second part contains addresses that point to various parts of the file. All offsets show here are relative to the start of the file header, not to the start of each part.
-## Part One
+The file header contains data describing different aspects of the file. It includes command counts as well as where different sections of the file start.
 | Offset | Size | Description |
 | --- | --- | ----------- |
 | 0x00 | 3 | Seemingly just the letters "AIB". It is worth noting that .asb files seem to have a similar structure, however they have "ASB" in this section instead. |
-| 0x03 | 1 | Address pointing to the beginning of part two, it seems to always be 0x20. |
-| 0x04 | 2 | Unsure, seemingly always has the value 0x407 |
+| 0x03 | 1 | Address pointing to the beginning of the address section of the header, seems to always be 0x20 |
 | 0x0c | 4 | The amount of entry point commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#entry-point-commands). |
 | 0x10 | 4 | The amount of execution commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#execution-commands). |
-| 0x14 | 4 | Unsure, has some correlation to the amount of data in the file. (i.e., as this value increases, the file size seems to increase, too) |
-
-## Part Two
-There are a lot of repeated values here. 
-| Offset | Size | Description |
-| --- | --- | ----------- |
-| 0x20 | 4 | This is the address that comes right after the last byte array. |
-| 0x24 | 4 | This is the address that points to the beginning of the String List. |
+| 0x20 | 4 | Address right after the last command. |
+| 0x24 | 4 | Address that points to the beginning of the String List. |
 | 0x28 | 4 | This is the address that points 4 bytes before the String List. |
-
-Next are addresses that relate to the Parameter Section. There is a lot of repetition.
-* Beginning of Parameter Section
-  * This address points to the start of the Parameter section.
-  * This address is stored at the following locations: `0x2c, 0x3c, 0x40`
-  * Also the beginning of the first subsection (parameter table).
-
-* Beginning of Parameter Section - Structure Section
-  * The Parameter Section has a subsection that appears to represent some sort of structure.
-  * This address is stored at the following locations: `0x34`
-
+| 0x2c | 4 | Beginning of parameter table |
+| 0x30 | 4 |  |
+| 0x34 | 4 | Beginning of parameter structure section |
+| 0x38 | 4 | End of structure section |
+| 0x3c | 4 |  |
+| 0x40 | 4 | Beginning of Parameter Section |
+| 0x44 | 4 |  |
+| 0x48 | 4 |  |
+| 0x4c | 4 |  |
+| 0x50 | 4 |  |
+| 0x54 | 4 |  |
+| 0x58 | 4 |  |
+| 0x5c | 4 |  |
+| 0x60 | 4 |  |
+| 0x64 | 4 |  |
+| 0x68 | 4 |  |
+| 0x6c | 4 |  |
+| 0x70 | 4 |  |
 
 # Commands
 After the header, the file contains two lists of commands. The first list contains entry point commands, and the second list contains execution commands.
