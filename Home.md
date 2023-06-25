@@ -9,8 +9,7 @@ Overall, ainb files are split up into five sections:
 The file header contains data describing different aspects of the file. It includes command counts as well as where different sections of the file start.
 | Offset | Size | Description |
 | --- | --- | ----------- |
-| 0x00 | 3 | Seemingly just the letters "AIB". It is worth noting that .asb files seem to have a similar structure, however they have "ASB" in this section instead. |
-| 0x03 | 1 | Address pointing to the beginning of the address section of the header, seems to always be 0x20 |
+| 0x00 | 4 | Seemingly just the letters "AIB ". It is worth noting that .asb files seem to have a similar structure, however they have "ASB " in this section instead. |
 | 0x0c | 4 | The amount of entry point commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#entry-point-commands). |
 | 0x10 | 4 | The amount of execution commands. This is covered in the [commands section](https://github.com/RyanBrown2/nin-io/wiki/AINB#execution-commands). |
 | 0x20 | 4 | Address right after the last command. |
