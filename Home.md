@@ -60,21 +60,19 @@ Entry point commands are the beginning of command chains. They called outside of
 The base command body is 0xa4 bytes long, and references parameters. In addition, command bodies can have a table at the end for calling other execution commands.
 
 # Parameters
-The parameters section discusses a table subsection and a structure subsection. The table subsection can have up to six tables. At the start of the command body, there are six key-value pairs. The first pair corresponds to the first table, the second corresponds to the second table, and so on. After these six key-value pairs, there are 12 more that represent the same thing but for the structure subsection.
+There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
+
+## Command Parameter Section
+There are 12 parameters list in this section, two for each type. Given a type, one of the lists contains command inputs and the other contains command outputs. For input lists, each entry also contains a reference to the command it is an input for.
 
 ## Table Section
-This section contains a table of data. The section starts with six addresses followed by the data. These six addresses point to the beginning of a table. Not every ainb file will use all six tables. When this happens, addresses will be repeated.
+This section contains subsections similar to the Command Parameter Section, however there is only one section for each type. More research needs to be done. Sometimes there are entries that are not parameters for any command.
 
 | Offset | Size | Description |
 | --- | --- | ----------- |
 | 0x00 | 4 | String offset for the name |
 | 0x04 | 4 | Null |
 | 0x0c | 4 | Value |
-
-## Structure Section
-This section starts with 12 addresses. The Structure section can have up to 12 different subsections, these addresses will point to the beginning of each subsection. However, it is common for ainb files to have less than 12 subsections.
-
-The different section contain entries. Each entry starts with an offset into the string table. While not always, entries can reference a command by its index.
 
 ## Section 3
 _TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
