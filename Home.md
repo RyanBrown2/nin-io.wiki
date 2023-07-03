@@ -1,9 +1,9 @@
 Overall, ainb files are split up into five sections:
-1. [File Header](https://github.com/RyanBrown2/nin-io/wiki/AINB#file-header)
-2. [Commands](https://github.com/RyanBrown2/nin-io/wiki/AINB#commands)
-3. [Command Body](https://github.com/RyanBrown2/nin-io/wiki/AINB#command-body)
-4. [Parameters](https://github.com/RyanBrown2/nin-io/wiki/AINB#parameters)
-5. [String List](https://github.com/RyanBrown2/nin-io/wiki/AINB#string-list)
+1. [File Header](https://github.com/RyanBrown2/ainb/wiki#file-header)
+2. [Commands](https://github.com/RyanBrown2/ainb/wiki#commands)
+3. [Command Body](https://github.com/RyanBrown2/ainb/wiki#command-body)
+4. [Parameters](https://github.com/RyanBrown2/ainb/wiki#parameters)
+5. [String List](https://github.com/RyanBrown2/ainb/wiki#string-list)
 
 # File Header
 The file header contains data describing different aspects of the file. It includes command counts as well as where different sections of the file start.
