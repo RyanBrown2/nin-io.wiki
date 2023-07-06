@@ -62,17 +62,17 @@ The base command body is 0xa4 bytes long, and references parameters. In addition
 # Parameters
 There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
 
-## Command Parameter Section
-There are 12 parameters lists in this section, two for each type. Given a type, one of the lists contains command inputs and the other contains command outputs. For input lists, each entry also contains a reference to the command it is an input for.
-
-## Table Section
-This section contains subsections similar to the Command Parameter Section, however there is only one section for each type. More research needs to be done. Sometimes there are entries that are not parameters for any command.
+## Internal Parameter Section
+This section can contain up to six subsections. Once for each parameter type. More research needs to be done, but these parameters don't seem to be used as command parameters.
 
 | Offset | Size | Description |
 | --- | --- | ----------- |
 | 0x00 | 4 | String offset for the name |
 | 0x04 | 4 | Null |
 | 0x0c | 4 | Value |
+
+## Command Parameter Section
+There are 12 parameters lists in this section, two for each type. Given a type, one of the lists contains command inputs and the other contains command outputs. For input lists, each entry also contains a reference to a command via index.
 
 ## Section 3
 _TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
