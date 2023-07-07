@@ -57,10 +57,13 @@ Entry point commands are the beginning of command chains. They called outside of
 | 0x2c | 16 | Globally Unique Identifier (GUID) |
 
 # Command Body
-The base command body is 0xa4 bytes long, and references parameters. In addition, command bodies can have a table at the end for calling other execution commands.
+I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#parameters) section before this one. The sections of the wiki match the order of the sections of the file.
+
+The command body contains references to both internal and command parameters. References to parameters include two 4-byte numbers. The first number is the index of the parameter, and the second number is a value. The command body starts with references to internal commands. Think of this like a table. The table has six entries. Each entry represents a different type. The first entry will have an index to an `int` parameter, the second entry will have an index to a `boolean` parameter, and so on. After this table, there is another for the command parameters. This table is similar, except that there are 12 entries. The first is `int` input, the second is `int` output, the third is `bool` input, and so on.
 
 # Parameters
 There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
+Note: any time that parameters are referenced, the order is `int` params first, then `boolean`, then `float`, then `string`, then `vector3`, then `udt` (user-defined type).
 
 ## Internal Parameter Section
 This section can contain up to six subsections. Once for each parameter type. More research needs to be done, but these parameters don't seem to be used as command parameters.
