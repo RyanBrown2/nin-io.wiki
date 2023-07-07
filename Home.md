@@ -61,6 +61,8 @@ I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#
 
 The command body contains references to both internal and command parameters. References to parameters include two 4-byte numbers. The first number is the index of the parameter, and the second number is a value. The command body starts with references to internal commands. Think of this like a table. The table has six entries. Each entry represents a different type. The first entry will have an index to an `int` parameter, the second entry will have an index to a `boolean` parameter, and so on. After this table, there is another for the command parameters. This table is similar, except that there are 12 entries. The first is `int` input, the second is `int` output, the third is `bool` input, and so on.
 
+The command body can also have a call table at the end. The base length of a command body is 0xa4. The call table will come after this. Each entry in the call table will specify a parameter name and the index of a command to call. I'm assuming the parameter is passed to the command.
+
 # Parameters
 There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
 Note: any time that parameters are referenced, the order is `int` params first, then `boolean`, then `float`, then `string`, then `vector3`, then `udt` (user-defined type).
