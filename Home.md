@@ -16,20 +16,20 @@ The file header contains data describing different aspects of the file. It inclu
 | 0x24 | 4 | Address that points to the beginning of the String List. |
 | 0x28 | 4 | This is the address that points 4 bytes before the String List. |
 | 0x2c | 4 | Beginning of parameter table |
-| 0x30 | 4 |  |
+| 0x30 | 4 | |
 | 0x34 | 4 | Beginning of parameter structure section |
-| 0x38 | 4 | End of structure section |
-| 0x3c | 4 |  |
-| 0x40 | 4 | Beginning of Parameter Section |
-| 0x44 | 4 |  |
+| 0x38 | 4 | End of command parameter section |
+| 0x3c | 4 | Beginning of a subsection in parameter section, comes before everything else, commonly unused |
+| 0x40 | 4 | Beginning of overall parameter section |
+| 0x44 | 4 | Function section start |
 | 0x48 | 4 |  |
 | 0x4c | 4 |  |
 | 0x50 | 4 |  |
-| 0x54 | 4 |  |
-| 0x58 | 4 |  |
-| 0x5c | 4 |  |
-| 0x60 | 4 |  |
-| 0x64 | 4 |  |
+| 0x54 | 4 | seemingly always null |
+| 0x58 | 4 | seemingly always null |
+| 0x5c | 4 | Function section end |
+| 0x60 | 4 | String List offset for the second string. The first string is the file name |
+| 0x64 | 4 | File category: AI=0, Logic=1, Sequence=2 |
 | 0x68 | 4 |  |
 | 0x6c | 4 |  |
 | 0x70 | 4 |  |
