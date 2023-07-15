@@ -65,7 +65,7 @@ The command body contains references to both internal and command parameters. Re
 The command body can also have a call table at the end. The base length of a command body is 0xa4. The call table will come after this. 
 The call table has a header that is 20 bytes long. 
 It seems that this header potentially contains 10 entries, each 2 bytes long.
-Each entry in the header seems to specify a section.
+The first number in each header entry represents a table entry count. The second number potentially represents an index.
 Each entry in the call table will specify a string and the index of a command to call.
 
 More research needs to be done for the call table header and the entry strings.
