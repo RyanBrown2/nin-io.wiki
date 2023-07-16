@@ -1,10 +1,3 @@
-Overall, ainb files are split up into five sections:
-1. [File Header](https://github.com/RyanBrown2/ainb/wiki#file-header)
-2. [Commands](https://github.com/RyanBrown2/ainb/wiki#commands)
-3. [Command Body](https://github.com/RyanBrown2/ainb/wiki#command-body)
-4. [Parameters](https://github.com/RyanBrown2/ainb/wiki#parameters)
-5. [String List](https://github.com/RyanBrown2/ainb/wiki#string-list)
-
 # File Header
 The file header contains data describing different aspects of the file. It includes command counts as well as where different sections of the file start.
 | Offset | Size | Description |
@@ -55,6 +48,11 @@ Entry point commands are the beginning of command chains. They called outside of
 | 0x0c | 4 | Unsure, might by a UID for the command. (Commands that have the same name usually have the same value here) |
 | 0x14 | 4 | Address that points to the command body. |
 | 0x2c | 16 | Globally Unique Identifier (GUID) |
+
+# BYML/BGYML Data (WIP)
+Only AI files seem to have data in this section. This section sometimes specifies references to gdyml/bgyml and gyml/byml files. There is a header that is 0x30 long. When this section is empty, the header won't have any data.
+
+Note: Very little analysis for this section has been done, it is very much a work in progress.
 
 # Command Body
 I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#parameters) section before this one. The sections of the wiki match the order of the sections of the file.
