@@ -47,6 +47,8 @@ Entry point commands are the beginning of command chains. They called outside of
 | 0x08 | 4 | String List reference. |
 | 0x0c | 4 | Unsure, might by a UID for the command. (Commands that have the same name usually have the same value here) |
 | 0x14 | 4 | Address that points to the command body. |
+| 0x20 | 2 | Unsure, often zero |
+| 0x22 | 2 | Unsure, often zero |
 | 0x2c | 16 | Globally Unique Identifier (GUID) |
 
 # BYML/BGYML Data (WIP)
