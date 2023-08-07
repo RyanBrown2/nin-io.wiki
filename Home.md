@@ -62,8 +62,8 @@ I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#
 The command body contains references to both internal and command parameters. References to parameters include two 4-byte numbers. The first number is the index of the parameter, and the second number is a value. The command body starts with references to internal commands. Think of this like a table. The table has six entries. Each entry represents a different type. The first entry will have an index to an `int` parameter, the second entry will have an index to a `boolean` parameter, and so on. After this table, there is another for the command parameters. This table is similar, except that there are 12 entries. The first is `int` input, the second is `int` output, the third is `bool` input, and so on.
 
 ## Call Table
-The command body can also have a call table at the end. The base length of a command body is 0xa4. The call table will come after this. 
-The call table has a header that is 20 bytes long. 
+The command body can also have a call table at the end. The base length of a command body is 0xa4. The call table entries will come after this. 
+The call table has a header that is 20 bytes long. The header is the last 20 bytes of the 0xa4 body. 
 It seems that this header potentially contains 10 entries, each 2 bytes long.
 The first number in each header entry represents a table entry count. The second number potentially represents an index.
 Each entry in the call table will specify a string and the index of a command to call.
