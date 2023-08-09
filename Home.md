@@ -54,7 +54,16 @@ Entry point commands are the beginning of command chains. They called outside of
 # BYML/BGYML Data (WIP)
 Only AI files seem to have data in this section. This section sometimes specifies references to gdyml/bgyml and gyml/byml files. There is a header that is 0x30 long. When this section is empty, the header won't have any data.
 
-Note: Very little analysis for this section has been done, it is very much a work in progress.
+This section has six different subsections, one for each type (`int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`). There is an "entry" in the header for each type. Each entry follows the format:
+| Offset | Size | Description |
+| --- | --- | --------- |
+| 0x00 | 2 | The number of entries in the section |
+| 0x02 | 2 | The starting index |
+| 0x04 | 4 | The size of the section |
+
+After the header, there is a list of variables that are likely defined in byml/bgyml files.
+
+At the end of this section, there is a list of byml/bgyml file references. Each reference is 16 bytes long. More analysis needs to be done about how these references work.
 
 # Command Body
 I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#parameters) section before this one. The sections of the wiki match the order of the sections of the file.
