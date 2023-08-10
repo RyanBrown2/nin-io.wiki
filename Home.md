@@ -1,3 +1,13 @@
+# File Sections
+Ainb files have several different sections. I have changed the order of the sections on the wiki to help make things easier to understand.
+At the end of the wiki, there is a list of the section in the proper order that they appear in files.
+* [FileHeader](https://github.com/RyanBrown2/ainb/wiki#file-header)
+* [StringList](https://github.com/RyanBrown2/ainb/wiki#string-list)
+* [Parameters](https://github.com/RyanBrown2/ainb/wiki#parameters)
+* [BYML/BGYML Data](https://github.com/RyanBrown2/ainb/wiki#bymlbgyml-data)
+* [Command Heads](https://github.com/RyanBrown2/ainb/wiki#command-heads)
+* [Command Bodies](https://github.com/RyanBrown2/ainb/wiki#command-bodies)
+
 # File Header
 The file header contains data describing different aspects of the file. It includes command counts as well as where different sections of the file start.
 | Offset | Size | Description |
@@ -27,9 +37,47 @@ The file header contains data describing different aspects of the file. It inclu
 | 0x6c | 4 |  |
 | 0x70 | 4 |  |
 
-# Commands
-After the header, the file contains two lists of commands. The first list contains entry point commands, and the second list contains execution commands.
-Entry point commands are the beginning of command chains. They called outside of the file. Execution commands make up the body of command chains. The entry point commands will call them, as well as other execution commands.
+# String List
+Each ainb file has a "string list", located at the end of the file. In byml files, the strings are stored in a string table node, which contains the number of strings, a list of 
+each string length, followed a list of null terminated strings. In ainb files, there is only the list of null terminated strings. When a string is referenced, use the offset from
+the beginning of the list to the first character of the string.
+
+# Parameters
+There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
+Note: any time that parameters are referenced, the order is `int` params first, then `boolean`, then `float`, then `string`, then `vector3`, then `udt` (user-defined type).
+
+## Internal Parameter Section
+This section can contain up to six subsections. Once for each parameter type. More research needs to be done, but these parameters don't seem to be used as command parameters.
+
+| Offset | Size | Description |
+| --- | --- | ----------- |
+| 0x00 | 4 | String offset for the name |
+| 0x04 | 4 | Null |
+| 0x0c | 4 | Value |
+
+## Command Parameter Section
+There are 12 parameters lists in this section, two for each type. Given a type, one of the lists contains command inputs and the other contains command outputs. For input lists, each entry also contains a reference to a command via index.
+
+# BYML/BGYML Data
+Only AI files seem to have data in this section. This section specifies references to gdyml/bgyml and gyml/byml files. There is a header that is 0x30 long. When this section is empty, the header won't have any data.
+
+This section has six different subsections, one for each type (`int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`). There is an "entry" in the header for each type. Each entry follows the format:
+| Offset | Size | Description |
+| --- | --- | --------- |
+| 0x00 | 2 | The number of entries in the section |
+| 0x02 | 2 | The starting index |
+| 0x04 | 4 | The size of the section |
+
+After the header, there is a list of variables that are likely defined in byml/bgyml files.
+
+At the end of this section, there is a list of byml/bgyml file references. Each reference is 16 bytes long. More analysis needs to be done about how these references work.
+
+# Command Heads
+After the header, the file contains two lists of command heads.
+The first list contains entry point commands, and the second list contains execution commands.
+Entry point commands are the beginning of command chains. They called outside of the file. Execution commands make up the body of command chains.
+The entry point commands will call them, as well as other execution commands.
+Note: Logic files do not seem to have entry point commands.
 
 ## Entry Point Commands
 | Offset | Size | Description |
@@ -51,24 +99,14 @@ Entry point commands are the beginning of command chains. They called outside of
 | 0x22 | 2 | Unsure, often zero |
 | 0x2c | 16 | Globally Unique Identifier (GUID) |
 
-# BYML/BGYML Data (WIP)
-Only AI files seem to have data in this section. This section sometimes specifies references to gdyml/bgyml and gyml/byml files. There is a header that is 0x30 long. When this section is empty, the header won't have any data.
-
-This section has six different subsections, one for each type (`int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`). There is an "entry" in the header for each type. Each entry follows the format:
-| Offset | Size | Description |
-| --- | --- | --------- |
-| 0x00 | 2 | The number of entries in the section |
-| 0x02 | 2 | The starting index |
-| 0x04 | 4 | The size of the section |
-
-After the header, there is a list of variables that are likely defined in byml/bgyml files.
-
-At the end of this section, there is a list of byml/bgyml file references. Each reference is 16 bytes long. More analysis needs to be done about how these references work.
-
-# Command Body
-I would advise reading the [parameters](https://github.com/RyanBrown2/ainb/wiki#parameters) section before this one. The sections of the wiki match the order of the sections of the file.
-
-The command body contains references to both internal and command parameters. References to parameters include two 4-byte numbers. The first number is the index of the parameter, and the second number is a value. The command body starts with references to internal commands. Think of this like a table. The table has six entries. Each entry represents a different type. The first entry will have an index to an `int` parameter, the second entry will have an index to a `boolean` parameter, and so on. After this table, there is another for the command parameters. This table is similar, except that there are 12 entries. The first is `int` input, the second is `int` output, the third is `bool` input, and so on.
+# Command Bodies
+Each execution command has a pointer to a command body.
+The command body contains references to both internal and command parameters. References to parameters include two 4-byte numbers.
+The first number is the index of the parameter, and the second number is a value. The command body starts with references to internal commands.
+Think of this like a table. The table has six entries. Each entry represents a different type.
+The first entry will have an index to an `int` parameter, the second entry will have an index to a `boolean` parameter, and so on.
+After this table, there is another for the command parameters. This table is similar, except that there are 12 entries. 
+The first is `int` input, the second is `int` output, the third is `bool` input, and so on.
 
 ## Call Table
 The command body can also have a call table at the end. The base length of a command body is 0xa4. The call table entries will come after this. 
@@ -79,24 +117,13 @@ Each entry in the call table will specify a string and the index of a command to
 
 More research needs to be done for the call table header and the entry strings.
 
-# Parameters
-There are seemingly six different types of parameters: `int`, `boolean`, `float`, `string`, `vector3`, and `user-defined`. For the `user-defined` type, the type name will be included in the parameter data.
-Note: any time that parameters are referenced, the order is `int` params first, then `boolean`, then `float`, then `string`, then `vector3`, then `udt` (user-defined type).
+***
 
-## Internal Parameter Section
-This section can contain up to six subsections. Once for each parameter type. More research needs to be done, but these parameters don't seem to be used as command parameters.
-
-| Offset | Size | Description |
-| --- | --- | ----------- |
-| 0x00 | 4 | String offset for the name |
-| 0x04 | 4 | Null |
-| 0x0c | 4 | Value |
-
-## Command Parameter Section
-There are 12 parameters lists in this section, two for each type. Given a type, one of the lists contains command inputs and the other contains command outputs. For input lists, each entry also contains a reference to a command via index.
-
-## Section 3
-_TODO_ unsure of this section, sometimes has a function, more analyzing needs to be done
-
-# String List
-Each ainb file has a "string list". In byml files, the strings are stored in a string table node, which contains the number of strings, a list of each string length, followed a list of null terminated strings. In ainb files, there is only the list of null terminated strings. When a string is referenced, use the offset from the beginning of the list to the first character of the string.
+# Section Order
+The order of the sections in Ainb files is:
+1. [FileHeader](https://github.com/RyanBrown2/ainb/wiki#file-header)
+2. [Command Heads](https://github.com/RyanBrown2/ainb/wiki#command-heads)
+3. [BYML/BGYML Data](https://github.com/RyanBrown2/ainb/wiki#bymlbgyml-data)
+4. [Command Bodies](https://github.com/RyanBrown2/ainb/wiki#command-bodies)
+5. [Parameters](https://github.com/RyanBrown2/ainb/wiki#parameters)
+6. [StringList](https://github.com/RyanBrown2/ainb/wiki#string-list)
