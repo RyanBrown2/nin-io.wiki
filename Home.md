@@ -66,9 +66,11 @@ This section has six different subsections, one for each type (`int`, `boolean`,
 | --- | --- | --------- |
 | 0x00 | 2 | The number of entries in the section |
 | 0x02 | 2 | The starting index |
-| 0x04 | 4 | The size of the section |
+| 0x04 | 4 | The relative allocation offset of the section |
 
 After the header, there is a list of variables that are likely defined in byml/bgyml files.
+
+Then there is empty space, likely allocated for storing values from the byml/bgyml files.
 
 At the end of this section, there is a list of byml/bgyml file references. Each reference is 16 bytes long. More analysis needs to be done about how these references work.
 
